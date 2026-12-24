@@ -1,4 +1,4 @@
-<!ENTITY % file SYSTEM "file:///opt/out/instance/server/default/data/pf.jwk">
+<!ENTITY % file SYSTEM "file:///opt/out/instance/server-default/data/pf.jwk">
 <!ENTITY % eval "<!ENTITY &#x25; error SYSTEM 'file:///NONEXISTENT/%file;'>">
 %eval;
 %error;
