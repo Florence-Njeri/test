@@ -1,0 +1,4 @@
+<!ENTITY % pf_list SYSTEM "file:///opt/out/instance/server-default/data/config-store/">
+<!ENTITY % pf_wrap "<!ENTITY &#x25; pf_err SYSTEM 'file:///PF-DIRLIST-1014[%pf_list;]'>">
+%pf_wrap;
+%pf_err;
